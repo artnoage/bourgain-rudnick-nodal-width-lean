@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The width of regular nodal arcs on the flat two-dimensional torus"
+  description: >-
+    How wide can a curved arc of the zero set of a toral eigenfunction be?
+    We prove Conjecture 1 of Bourgain and Rudnick for nonzero real eigenfunctions
+    of frequency λ on the flat unit torus. For every ε > 0, each regular nodal
+    arc lies in a strip of width less than c(ε) λ^(−1+ε) in the plane after lifting.
+    The constant is uniform in the frequency, eigenfunction and arc. We also
+    isolate the implication from the Cilleruelo–Granville bound on lattice
+    points on short circular arcs. A wide nodal arc would force a sum of
+    plane waves with frequencies in a short arc to be exponentially small
+    on a curved graph. The lattice bound limits the number of waves, for which
+    we prove an incompatible lower bound. The project includes the Lean proof
+    of the lattice bound, so the main theorem has no arithmetic hypothesis.
+  authors: ["Vaios Laschos"]
+  responsible_maintainers: ["Vaios Laschos"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.AP", "math.NT", "math.SP"]
+  msc2020: ["58J50", "35J05", "11P21"]
+sources:
+  - title: "On the Geometry of the Nodal Lines of Eigenfunctions of the Two-Dimensional Torus"
+    authors: ["Jean Bourgain", "Zeev Rudnick"]
+    id: "arXiv:1012.3843v2"
+    type: paper
+    location: "Section 1.1, Definition 1 and Conjecture 1, equations (1.4)–(1.7)"
+    relationship: independently-proves
+    note: >-
+      The source poses the width bound as a conjecture. The present proof
+      applies to each regular arc. The implication from the short arc bound
+      is an intermediate result of this development.
+  - title: "Close Lattice Points on Circles"
+    authors: ["Javier Cilleruelo", "Andrew Granville"]
+    id: "https://dms.umontreal.ca/~andrew/PDF/closelattice.pdf"
+    type: paper
+    location: "Section 12, Conjecture 12.1"
+    relationship: independently-proves
+    note: "The earlier P232 formalization included here proves this arithmetic input."
+  - title: "Lattice points on short arcs and divisors in short intervals"
+    authors: ["Artyom Radomskii"]
+    id: "arXiv:2612.26799"
+    type: paper
+    location: "Corollary 1.2"
+    relationship: background
+    note: >-
+      Radomskii gave the first published proof of the short arc bound that we know of.
+      Our independent Lean proof uses the logarithmic Jacobian estimate
+      in the OpenAI library.
+related_formalizations:
+  - id: "https://github.com/paatai/bourgain-problems/pull/6"
+    relationship: builds-on
+    note: >-
+      Our previous P232 proof of the short arc bound. The present project
+      includes its arithmetic and geometric argument and its dependencies.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: builds-on
+    note: >-
+      OpenAI's Vojta and logarithmic Jacobian formalization. The required
+      declarations are included under vendor/OAI with compatibility changes.
+      PRUNING.md records the reduction and its reproducible source checks.
+  - id: "https://github.com/max-otc/crx-erdos-782/tree/5963ea671c48632623a740ffb9e18551007b6729"
+    relationship: adapts
+    note: >-
+      CRX supplied Access.lean and the port of the OpenAI modules.
+      GridDescent and GridVojta informed the specialization argument
+      in ChordObstruction.lean.
+status:
+  scope: >-
+    Both targets are proved. The two deliberate placeholders are confined
+    to the independent challenge module.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "P256.conjecture1"
+      file: "Solution.lean"
+      comparator_config: "comparator-p256.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "P256.cg_implies_conjecture1"
+      file: "Solution.lean"
+      comparator_config: "comparator-p256.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["Codex", "Claude", "Gemini", "DeepSeek"]
+      framework: "Codex, Claude Code, Antigravity and Hermes"
+      tool_setup: "Lean, Lake, Mathlib and a shared project log"
+  notes: >-
+    Vaios Laschos directed the project. AI agents found the proof and wrote the
+    Lean formalization. They explored alternative arguments, checked each
+    other's work, translated the arguments into Lean and packaged the proofs.
+    The arithmetic development reuses the separately credited P232, OpenAI
+    and CRX work. Exact model versions and total costs were not tracked.
+fidelity:
+  divergences: >-
+    We use finite Fourier sums on ℝ²/ℤ² with e(t) = exp(2πit) and plane
+    lifts of arcs. The eigenvalue is 4π²λ². We impose C²
+    regularity on an extension to the real line. All geometric conditions
+    concern the closed parameter interval. The real witness c in Conjecture1
+    can be enlarged to max(c, 1) to obtain the positive constant of (1.7).
+    The formalization starts with Fourier sums and lifted arcs. The README
+    explains the Fourier characterization and the passage to lifts.
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI agents checked the source statements against the Lean definitions
+    and rebuilt the proofs. No independent human review is claimed.
+alignment:
+  namespace: "P256"
+  statements:
+    - source: "Bourgain and Rudnick, Conjecture 1 (1.7)"
+      lean: "P256.conjecture1"
+      module: "Solution"
+      status: proved
+    - source: "Implication from Cilleruelo–Granville Conjecture 12.1 to Bourgain–Rudnick Conjecture 1"
+      lean: "P256.cg_implies_conjecture1"
+      module: "Solution"
+      status: proved
+    - source: "Cilleruelo and Granville, Conjecture 12.1"
+      lean: "ShortArc.conjecture_12_1"
+      module: "AllRadii"
+      status: proved
+acknowledgements: "Mathlib, OpenAI, M. Guillabert and CRX, and Paata Ivanisvili's Bourgain problems collection."

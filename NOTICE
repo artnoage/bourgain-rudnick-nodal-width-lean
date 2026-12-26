@@ -1,0 +1,25 @@
+The width of regular nodal arcs on the flat two-dimensional torus
+
+This package incorporates the earlier P232 Lean development.
+https://github.com/paatai/bourgain-problems/pull/6
+
+OpenAI math, revision 0a7d702ba75db81ba09de7600adeefcd637588c1
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+The 481 retained Lean modules in vendor/OAI are distributed under the Apache
+License 2.0. See vendor/OAI/LICENSE.
+
+M. Guillabert / CRX, revision 5963ea671c48632623a740ffb9e18551007b6729
+https://github.com/max-otc/crx-erdos-782/tree/5963ea671c48632623a740ffb9e18551007b6729
+The file vendor/Access.lean and the OpenAI source snapshot come from
+this revision. See vendor/CRX-LICENSE and vendor/OAI/PATCHES.md for
+the license and CRX's compatibility edits.
+
+The file vendor/OAI/SHA256SUMS.upstream records the CRX snapshot.
+The P232 changes for Mathlib v4.35.0 are recorded in mathlib-435.patch.
+The adapted Lean files are marked. The file vendor/OAI/SHA256SUMS
+records the hashes of the bundled versions.
+
+This version retains the declarations and supporting code needed to build
+the two target theorems. Modified OpenAI modules have a source notice.
+See PRUNING.md and tools/reproduce.py for the selection procedure.
+The file vendor/OAI/SHA256SUMS.full describes the unpruned 4.35.0 port.

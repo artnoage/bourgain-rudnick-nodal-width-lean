@@ -1,0 +1,49 @@
+diff --git a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+index f12c54d..7ba3f15 100644
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -1,3 +1,4 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+ module
+ 
+ public import Mathlib.Data.Fin.Tuple.Basic
+@@ -410,12 +411,12 @@ section Routing
+ def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
+ 
+ @[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by unfold partner; rw [Nat.xor_assoc, Nat.xor_self, Nat.xor_zero]
+ 
+ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+   intro heq
+   have h := congrArg (fun y ↦ x ^^^ y) heq
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+ 
+ /-- A comparator partner is a valid position in the same power-of-two array. -/
+ theorem partner_lt {b j x : ℕ} (hx : x < 2 ^ b) (hj : j < b) : partner j x < 2 ^ b :=
+diff --git a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+index 544cfab..17cd5b0 100644
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -1,4 +1,6 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+ module
++public import Mathlib.Data.Finset.Max
+ 
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+diff --git a/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean b/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
+index c0280e8..2841281 100644
+--- a/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
++++ b/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
+@@ -1,7 +1,9 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+ module
+ 
+ public import OAI.NumberTheory.Vojta.Geometry.JetCounting.TypicalMonomials
+ public import Mathlib.RingTheory.Finiteness.Subalgebra
++public import Mathlib.RingTheory.Finiteness.Basic
+ 
+ /-! Basic coefficient-cost API. -/
+ 
