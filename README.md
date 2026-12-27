@@ -13,6 +13,9 @@ such arc, including an arc through a singular point of the zero set.
 This is [Bourgain and Rudnick, Conjecture 1 (1.7)](https://arxiv.org/pdf/1012.3843v2#page=3),
 problem P256 in [Paata Ivanisvili's collection](https://github.com/paatai/bourgain-problems).
 
+The [accompanying preprint](https://doi.org/10.5281/zenodo.25675733)
+gives the proof and a guide to the Lean declarations in Section 8.
+
 ## What Lean proves
 
 [Challenge.lean](Challenge.lean) imports Mathlib and fixes both statements.

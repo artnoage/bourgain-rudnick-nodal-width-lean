@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar accepts structured author records for ORCID and GitHub attribution.
 version: "v0.4"
 project:
   name: "The width of regular nodal arcs on the flat two-dimensional torus"
@@ -14,8 +14,14 @@ project:
     on a curved graph. The lattice bound limits the number of waves, for which
     we prove an incompatible lower bound. The project includes the Lean proof
     of the lattice bound, so the main theorem has no arithmetic hypothesis.
-  authors: ["Vaios Laschos"]
-  responsible_maintainers: ["Vaios Laschos"]
+  authors:
+    - name: "Vaios Laschos"
+      orcid: "0000-0001-8721-5335"
+      github: "artnoage"
+  responsible_maintainers:
+    - name: "Vaios Laschos"
+      orcid: "0000-0001-8721-5335"
+      github: "artnoage"
   license: "Apache-2.0"
 classification:
   arxiv: ["math.AP", "math.NT", "math.SP"]

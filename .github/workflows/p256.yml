@@ -1,5 +1,5 @@
 name: Palomar preflight
-run-name: Check the nodal width proof at dff4c32
+run-name: Check the nodal width proof at 47cc2b9
 on:
   push:
     branches:
@@ -11,9 +11,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
-      commit: "dff4c3230d7ae0b5962698b4554833ada018479d"
+      commit: "47cc2b9783deb6d3b80eb4d3f2772421a129d1c1"
       pipeline_commit: "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8"
-      request_id: p256width001
+      request_id: p256width002
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator-p256.json","authorization_relationship":"I am a responsible author or maintainer"}'
